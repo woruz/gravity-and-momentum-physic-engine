@@ -1,18 +1,35 @@
-#pragma once
+#ifndef GRAVITYLAB_PHYSICS_RIGIDBODY_HPP
+#define GRAVITYLAB_PHYSICS_RIGIDBODY_HPP
 
-#include "Vec2.hpp"
+namespace gravitylab::physics {
 
-class RigidBody {
-public:
-    Vec2 position;
-    Vec2 velocity;
-    Vec2 acceleration;
+    class RigidBody {
+        public:
+            explicit RigidBody(
+                double mass,
+                double position = 0.0,
+                double velocity = 0.0,
+                double acceleration = 0.0
+            );
 
-    RigidBody(
-        Vec2 position,
-        Vec2 velocity,
-        Vec2 acceleration
-    );
+            // Readonly accessors
+            double getMass() const noexcept;
+            double getPosition() const noexcept;
+            double getVelocity() const noexcept;
+            double getAcceleration() const noexcept;
 
-    void update(double deltaTime);
-};
+            // Controlled state modification
+            void setMass(double mass);
+            void setPosition(double position);
+            void setVelocity(double velocity);
+            void setAcceleration(double acceleration);
+
+        private:
+            double mass_;
+            double position_;
+            double velocity_;
+            double acceleration_;
+    };
+}
+
+#endif // GRAVITYLAB_PHYSICS_RIGIDBODY_HPP
